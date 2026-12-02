@@ -52,16 +52,24 @@
     - [x] 必补④ 异常体系：`parse_json` 三级兜底 + 自定义异常 `SchemaParseError` + `raise ... from e` 异常链 + 模块级正则预编译（练习 2.3 通过）
     - [x] 必补⑤ 模块化与相对导入：`day2_supplement` 包内 `from .xxx import yyy` 跑通，掌握 `uv run python -m ...` 模块方式运行（不能直接 `python file.py` 跑）
     - [x] 依赖检查：Day2 全程纯标准库（dataclasses/functools/asyncio/time/json/re），无新增依赖，`dependencies=[]` 合规，`uv.lock` 无需变更
-  - [x] Day3 点① `uv add httpx`：`pyproject.toml` dependencies = `["httpx>=0.29.0"]`，`uv pip list` / `uv pip freeze` 均为 0.29.0；理解 `uv.lock` 的核心目的是「可复现」（开发/CI/生产三处环境字节级一致），非「版本回滚」
+  - [x] Day3：异步 async/await + httpx + 失败重试完整闭环（详见 PROGRESS.md 的 Day3 节）
+    - [x] 点① async/await 最小骨架：四步教学（sync→async→await→事件循环），理解协程调度本质
+    - [x] 点② gather 并发请求：多任务并发 + 返回顺序与传入顺序一致的契约验证；踩坑教训①「Future/Task 对象必须 await，否则协程不会真正执行」
+    - [x] 点③ httpx.AsyncClient：连接复用、异步上下文管理器；踩坑教训②「资源生命周期——async with 退出即关闭 client，依赖它的协程必须在退出前 await 完」
+    - [x] 点④ 失败重试 + 超时兜底：`fetch_with_retry` 实现指数退避 + 抖动（base_delay×2^attempt + uniform(0, delay×0.3)）；ConnectTimeout 正确归入可重试（它是 TimeoutException 子类）；`last_exc: Exception | None = None` 防御性初始化；超时绑 client 不绑函数；max_retries=2 对应 3 次尝试
+    - [x] 概念答疑：`Exception | None`（类型注解）vs `= None`（运行时赋值）两个 None 的区别；退避为何用 2^n（匹配服务端恢复曲线）、抖动为何取 delay×0.3（AWS/gRPC 推荐经验值，分散又不显著拉长）
+    - [x] 依赖 httpx>=0.29.0（已 `uv add`，`uv.lock` 同步，`uv pip list`/`uv pip freeze` 均为 0.29.0）
+  - [x] Day3 代码已 git commit & push dev 分支
+
 - 下一个未完成任务（从这里继续）：
-  - [ ] Day3：先 `uv add httpx`，再攻 异步 async/await + httpx 调 LLM（本周最大坎，单独一天）
-    - [ ] 点② async/await 最小骨架（纯 asyncio，不碰网络）—— 当前进行中
-    - [ ] 点③ `httpx.AsyncClient` 发异步 HTTP 请求（先用 httpbin.org，不烧 key）
-    - [ ] 点④ 用 httpx 异步调一次 LLM（OpenAI 兼容协议，含超时 + 异常兜底）
-  - [ ] Day4：Pydantic v2（工具 Schema + 结构化输出防御），做练习 2.4-2.6（详见 D:\www\memory\第1周导师手册_徒手造Agent内核.md）（验收：src/schemas.py 存在，含 >=3 个 BaseModel 子类且字段带类型注解+Field 约束；LLM 返回的非法 JSON 能被 ValidationError 捕获并触发一次重试，重试仍失败则抛自定义异常而非静默返回 None；`uv run python -m src.schemas` 可跑通演示）
+  - [ ] Day4 点①：Pydantic v2 基础 —— 把 LLM 脏文本洗成强类型对象
+    - 前置：`uv add pydantic`（尚未安装；本示例用 V2 的 `model_validate_json`，V1 方法名不同）
+    - 验收：跑通 `day4/weather_demo.py`，场景1成功解析、场景2 打印详细 `ValidationError`；确认踩坑A（字符串数字 "25" 被自动转成 int）、踩坑B（缺失字段会报错，改非必填用 `str | None = None`）
+  - [ ] Day4 点②-③：嵌套模型 + Field 约束 + 自定义校验器
+  - [ ] Day4 总验收（练习 2.4-2.6，详见 D:\www\memory\第1周导师手册_徒手造Agent内核.md）：src/schemas.py 存在，含 >=3 个 BaseModel 子类且字段带类型注解+Field 约束；LLM 返回的非法 JSON 能被 ValidationError 捕获并触发一次重试，重试仍失败则抛自定义异常而非静默返回 None；`uv run python -m src.schemas` 可跑通演示
   - [ ] Day5-7：手写 ReAct Agent 核心循环（5 个防御机制：最大步数/超时/重试一次/白名单/死循环熔断），代码 <=200 行（验收：src/agent.py 含 Thought->Action->Observation 循环；5 个防御各有对应代码路径且可被单测触发——最大步数超限抛 MaxStepsExceeded、超时抛 TimeoutError、工具失败仅重试 1 次、非白名单工具名被拒、连续 2 次相同 Action 触发熔断；`uv run python -m src.agent` 跑通一个 2 轮以上多步任务；单测 `uv run pytest tests/test_agent.py` 全绿）
 - 注意：之前误看了 LangGraph / FastAPI 视频但一行没动手，整合版已把这俩往后挪到第 3 周，现在严守「先手写」。
-- 更新规则：每完成一项把 `[ ]` 改成 `[x]` 并移入「已完成」，保证「下一个未完成任务」第一条永远是真正待做的。
+- 更新规则：每完成一项把 `[ ]` 改成 `[x]` 并移入「已完成」，保证「下一个未完成任务」第一条永远是真正待做的。**每个 Day 结束必须先 git commit + 更新本卡第5节及 PROGRESS.md，再开新任务。**
 
 ## 6. 开场指令模板（复制下面这句 + 本卡，发给新会话的千问）
 
@@ -72,7 +80,7 @@
 ## 7. 文件索引（本地参考）
 
 - D:\www\memory\MENTOR_BOOT.md：本启动卡（导师模式入口）
-- D:\www\memory\PROGRESS.md：逐日进度台账（含 Day2 验收明细与 Day2->Day5-7 衔接点）
+- D:\www\memory\PROGRESS.md：逐日进度台账（含 Day2 / Day3 验收明细与 Day3->Day5-7 衔接点）
 - D:\www\memory\第1周导师手册_徒手造Agent内核.md：第 1 周详细任务与练习
 - D:\www\memory\整合版路线.md：一个月完整路线
-- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx，进行中）
+- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx 重试，已闭环）、src/py_ai_agent_bootcamp/day4/（Pydantic 结构化输出，进行中）
