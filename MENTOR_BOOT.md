@@ -28,6 +28,7 @@
 - 环境：本项目用 uv 管理（pyproject.toml + uv.lock）。命令用 `uv pip install` / `uv pip list` / `uv run` / `uv add` / `uv sync`，禁止裸 pip 以免 lock 与实际环境不一致。交付时可用 `uv pip freeze > requirements.txt` 导出 pip 兼容清单。
 - 以后让我使用命令行时记得每次提醒用 uv 和 pip 两个写法。
 - 关键差异提醒： `uv add` 会同时改 pyproject.toml 和 uv.lock，`uv pip install` 只装不改文件。企业里改依赖用 `uv add`，临时调试用 `uv pip install`。
+- 讲解必须说人话、按节奏来：优先用大白话 + 生活化类比（餐厅服务员、快递站、排队叫号等）建立直觉，专业术语只在类比之后作为「标签」出现，且必须附带一句人话翻译；即使做 PHP/Java 与 Python 的术语对比，也必须先用大白话铺垫完再对照，禁止开篇抛定义/原理/源码。教学遵循「讲->例->练->验」四步：先给完整可运行示例让你跑通看懂，再给变式练习巩固肌肉记忆，禁止未讲透就扔骨架让你补全。你随时可喊停要求「再拆 / 换例子 / 先别让我写」，我会立刻切回讲解模式。进度服从理解，不服从日历。
 
 ## 4. 一个月路线骨架（详见 D:\www\memory\整合版路线.md）
 
@@ -51,8 +52,12 @@
     - [x] 必补④ 异常体系：`parse_json` 三级兜底 + 自定义异常 `SchemaParseError` + `raise ... from e` 异常链 + 模块级正则预编译（练习 2.3 通过）
     - [x] 必补⑤ 模块化与相对导入：`day2_supplement` 包内 `from .xxx import yyy` 跑通，掌握 `uv run python -m ...` 模块方式运行（不能直接 `python file.py` 跑）
     - [x] 依赖检查：Day2 全程纯标准库（dataclasses/functools/asyncio/time/json/re），无新增依赖，`dependencies=[]` 合规，`uv.lock` 无需变更
+  - [x] Day3 点① `uv add httpx`：`pyproject.toml` dependencies = `["httpx>=0.29.0"]`，`uv pip list` / `uv pip freeze` 均为 0.29.0；理解 `uv.lock` 的核心目的是「可复现」（开发/CI/生产三处环境字节级一致），非「版本回滚」
 - 下一个未完成任务（从这里继续）：
-  - [ ] Day3：先 `uv add httpx`（验收：`pyproject.toml` dependencies 含 httpx 且 `uv.lock` 已更新），再攻 异步 async/await + httpx 调 LLM（本周最大坎，单独一天）
+  - [ ] Day3：先 `uv add httpx`，再攻 异步 async/await + httpx 调 LLM（本周最大坎，单独一天）
+    - [ ] 点② async/await 最小骨架（纯 asyncio，不碰网络）—— 当前进行中
+    - [ ] 点③ `httpx.AsyncClient` 发异步 HTTP 请求（先用 httpbin.org，不烧 key）
+    - [ ] 点④ 用 httpx 异步调一次 LLM（OpenAI 兼容协议，含超时 + 异常兜底）
   - [ ] Day4：Pydantic v2（工具 Schema + 结构化输出防御），做练习 2.4-2.6（详见 D:\www\memory\第1周导师手册_徒手造Agent内核.md）（验收：src/schemas.py 存在，含 >=3 个 BaseModel 子类且字段带类型注解+Field 约束；LLM 返回的非法 JSON 能被 ValidationError 捕获并触发一次重试，重试仍失败则抛自定义异常而非静默返回 None；`uv run python -m src.schemas` 可跑通演示）
   - [ ] Day5-7：手写 ReAct Agent 核心循环（5 个防御机制：最大步数/超时/重试一次/白名单/死循环熔断），代码 <=200 行（验收：src/agent.py 含 Thought->Action->Observation 循环；5 个防御各有对应代码路径且可被单测触发——最大步数超限抛 MaxStepsExceeded、超时抛 TimeoutError、工具失败仅重试 1 次、非白名单工具名被拒、连续 2 次相同 Action 触发熔断；`uv run python -m src.agent` 跑通一个 2 轮以上多步任务；单测 `uv run pytest tests/test_agent.py` 全绿）
 - 注意：之前误看了 LangGraph / FastAPI 视频但一行没动手，整合版已把这俩往后挪到第 3 周，现在严守「先手写」。
@@ -70,4 +75,4 @@
 - D:\www\memory\PROGRESS.md：逐日进度台账（含 Day2 验收明细与 Day2->Day5-7 衔接点）
 - D:\www\memory\第1周导师手册_徒手造Agent内核.md：第 1 周详细任务与练习
 - D:\www\memory\整合版路线.md：一个月完整路线
-- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）
+- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx，进行中）
