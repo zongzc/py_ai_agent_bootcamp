@@ -1,8 +1,10 @@
 # 导师启动卡 · MENTOR_BOOT.md
 
-> 用法：每次开新对话，把本文件全文贴给我（千问），第一句写「读这个，切换导师模式，从下一个未完成任务继续」。
-> 我读完这张卡，就会立刻恢复成你的 AI Agent 导师，不需要你重新解释背景。
-> 需要更细节时，我会主动让你把 D:\www\memory\ 里的某个文件发给我。
+> 用法：每次开新对话，把**本文件全文**贴给我（千问），并把 **PROGRESS.md 作为附件一起上传**。
+> 第一句写「读这个，切换导师模式，从下一个未完成任务继续」。
+> 我读完这张卡 + PROGRESS.md，就会立刻恢复成你的 AI Agent 导师，不需要你重新解释背景。
+> 本卡（1–4、6–8 节）是你我之间的**长期契约**（目标、红线、路线），几乎不变；
+> 天天变的「进度状态」全部下沉到 PROGRESS.md 独家维护，本卡第 5 节只留一个指针 + 一句话快照。
 
 ---
 
@@ -37,50 +39,33 @@
 - 第 3 周：LangGraph 重构 + FastAPI 服务化 + 最小 MCP（把你已看的视频在这周才正式用上）。
 - 第 4 周：可观测(Trace) + 评测脚本 + Docker 一键部署 + README/简历/模拟面试。
 
-## 5. 当前进度状态（每次更新这一节，或直接改 PROGRESS.md）
+## 5. 当前进度快照（明细全部在 PROGRESS.md，此处只留指针）
 
-- 已完成：
-  - [x] uv 初始化：pyproject.toml / uv.lock / .python-version / src/ 就绪，虚拟环境已激活
-  - [x] .gitignore 已排除 .venv/ __pycache__/ *.pyc，虚拟环境未被误提交
-  - [x] Git 本地仓库 + 首次 commit（c1be5c2 Initial commit: uv project scaffold）
-  - [x] main / dev 双分支均已 push 远端并建立追踪，工作区干净
-  - [x] 第 1 周 Day1「Python 工程环境装回来」基本达成（用 uv venv 创建虚拟环境）
-  - [x] 第 1 周 Day2「Python 语法精准补课」全部完成（详见 PROGRESS.md 的 Day2 节）
-    - [x] 必补① type hints：dataclass 字段、函数签名中实际使用 `: str` / `-> bool` / `-> dict`，理解「类型只是提示、不强制」
-    - [x] 必补② dataclass：`ToolCall`（id/name/arguments + `is_valid()` 兜底），位于 `day2_supplement/ex2_1_toolcall.py`（练习 2.1 通过）
-    - [x] 必补③ 装饰器：`retry`（sync/async 自动分派 + 精准异常捕获 + 指数退避 + 最后一次不白等 + `functools.wraps`）与 `timing`（`try/finally` 保证异常时也记耗时），并验证了多装饰器叠加顺序对行为的影响
-    - [x] 必补④ 异常体系：`parse_json` 三级兜底 + 自定义异常 `SchemaParseError` + `raise ... from e` 异常链 + 模块级正则预编译（练习 2.3 通过）
-    - [x] 必补⑤ 模块化与相对导入：`day2_supplement` 包内 `from .xxx import yyy` 跑通，掌握 `uv run python -m ...` 模块方式运行（不能直接 `python file.py` 跑）
-    - [x] 依赖检查：Day2 全程纯标准库（dataclasses/functools/asyncio/time/json/re），无新增依赖，`dependencies=[]` 合规，`uv.lock` 无需变更
-  - [x] Day3：异步 async/await + httpx + 失败重试完整闭环（详见 PROGRESS.md 的 Day3 节）
-    - [x] 点① async/await 最小骨架：四步教学（sync→async→await→事件循环），理解协程调度本质
-    - [x] 点② gather 并发请求：多任务并发 + 返回顺序与传入顺序一致的契约验证；踩坑教训①「Future/Task 对象必须 await，否则协程不会真正执行」
-    - [x] 点③ httpx.AsyncClient：连接复用、异步上下文管理器；踩坑教训②「资源生命周期——async with 退出即关闭 client，依赖它的协程必须在退出前 await 完」
-    - [x] 点④ 失败重试 + 超时兜底：`fetch_with_retry` 实现指数退避 + 抖动（base_delay×2^attempt + uniform(0, delay×0.3)）；ConnectTimeout 正确归入可重试（它是 TimeoutException 子类）；`last_exc: Exception | None = None` 防御性初始化；超时绑 client 不绑函数；max_retries=2 对应 3 次尝试
-    - [x] 概念答疑：`Exception | None`（类型注解）vs `= None`（运行时赋值）两个 None 的区别；退避为何用 2^n（匹配服务端恢复曲线）、抖动为何取 delay×0.3（AWS/gRPC 推荐经验值，分散又不显著拉长）
-    - [x] 依赖 httpx>=0.29.0（已 `uv add`，`uv.lock` 同步，`uv pip list`/`uv pip freeze` 均为 0.29.0）
-  - [x] Day3 代码已 git commit & push dev 分支
+> 每次开场请以**随附的 PROGRESS.md** 为唯一进度真相源，从那里读「下一个未完成任务」。
+> 本节只写一句话快照，方便你不打开 PROGRESS 也能一眼知道停在哪。
 
-- 下一个未完成任务（从这里继续）：
-  - [ ] Day4 点①：Pydantic v2 基础 —— 把 LLM 脏文本洗成强类型对象
-    - 前置：`uv add pydantic`（尚未安装；本示例用 V2 的 `model_validate_json`，V1 方法名不同）
-    - 验收：跑通 `day4/weather_demo.py`，场景1成功解析、场景2 打印详细 `ValidationError`；确认踩坑A（字符串数字 "25" 被自动转成 int）、踩坑B（缺失字段会报错，改非必填用 `str | None = None`）
-  - [ ] Day4 点②-③：嵌套模型 + Field 约束 + 自定义校验器
-  - [ ] Day4 总验收（练习 2.4-2.6，详见 D:\www\memory\第1周导师手册_徒手造Agent内核.md）：src/schemas.py 存在，含 >=3 个 BaseModel 子类且字段带类型注解+Field 约束；LLM 返回的非法 JSON 能被 ValidationError 捕获并触发一次重试，重试仍失败则抛自定义异常而非静默返回 None；`uv run python -m src.schemas` 可跑通演示
-  - [ ] Day5-7：手写 ReAct Agent 核心循环（5 个防御机制：最大步数/超时/重试一次/白名单/死循环熔断），代码 <=200 行（验收：src/agent.py 含 Thought->Action->Observation 循环；5 个防御各有对应代码路径且可被单测触发——最大步数超限抛 MaxStepsExceeded、超时抛 TimeoutError、工具失败仅重试 1 次、非白名单工具名被拒、连续 2 次相同 Action 触发熔断；`uv run python -m src.agent` 跑通一个 2 轮以上多步任务；单测 `uv run pytest tests/test_agent.py` 全绿）
-- 注意：之前误看了 LangGraph / FastAPI 视频但一行没动手，整合版已把这俩往后挪到第 3 周，现在严守「先手写」。
-- 更新规则：每完成一项把 `[ ]` 改成 `[x]` 并移入「已完成」，保证「下一个未完成任务」第一条永远是真正待做的。**每个 Day 结束必须先 git commit + 更新本卡第5节及 PROGRESS.md，再开新任务。**
+- **一句话快照**：第 1 周地基（Day1 环境 / Day2 语法 / Day3 异步+httpx重试 / Day4 Pydantic 结构化输出全链路）已全部闭环；**下一步 = Day5 第一步：裸 ReAct 循环**（用 mock_llm 搭「想->做->看->再想」脊椎，暂不调真 LLM、暂不加任何防御）。
+- **工作分支**：dev（main/dev 均与 origin 同步）。
+- 完整台账、每日流水、教训栏、验收明细，一律见 `PROGRESS.md`。
 
-## 6. 开场指令模板（复制下面这句 + 本卡，发给新会话的千问）
+## 6. 开场指令模板（复制下面这句 + 本卡 + PROGRESS.md 附件，发给新会话的千问）
 
-> 「你是我的 AI Agent 学习导师。先读这张启动卡恢复状态，然后从『第 5 节·下一个未完成任务』继续，给我下一个任务的具体内容和验收标准。我会贴代码给你审阅，严格按企业级标准、不降标。细节需要时我会把 D:\www\memory\ 里的文件发给你。」
+> 「你是我的 AI Agent 学习导师。先读这张启动卡和随附的 PROGRESS.md 恢复状态，然后从『PROGRESS 里第一个未完成任务』继续，给我下一个任务的具体内容和验收标准。我会贴代码给你审阅，严格按企业级标准、不降标。细节需要时我会把 D:\www\memory\ 里的文件发给你。」
 
 ---
 
 ## 7. 文件索引（本地参考）
 
-- D:\www\memory\MENTOR_BOOT.md：本启动卡（导师模式入口）
-- D:\www\memory\PROGRESS.md：逐日进度台账（含 Day2 / Day3 验收明细与 Day3->Day5-7 衔接点）
+- D:\www\memory\MENTOR_BOOT.md：本启动卡（导师模式入口，长期契约，很少改）
+- D:\www\memory\PROGRESS.md：逐日进度台账（**每次开场必附**，含 Day1–Day4 验收明细、教训栏、Day5+ 衔接点）
 - D:\www\memory\第1周导师手册_徒手造Agent内核.md：第 1 周详细任务与练习
 - D:\www\memory\整合版路线.md：一个月完整路线
-- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx 重试，已闭环）、src/py_ai_agent_bootcamp/day4/（Pydantic 结构化输出，进行中）
+- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx 重试，已闭环）、src/py_ai_agent_bootcamp/day4/（Pydantic 结构化输出，已闭环）、src/py_ai_agent_bootcamp/day5/（手写 ReAct 内核，进行中）
+
+---
+
+## 8. 更新规则（重要）
+
+- 本卡第 1–4、6–7 节是长期契约，**除非目标/红线/路线本身变了，否则不动**。
+- **进度相关的一切改动，只改 PROGRESS.md**（追加每日流水、勾选里程碑、更新「下一个未完成任务」）。本卡第 5 节只在阶段大跨越时更新那一句话快照。
+- 每个 Day 结束必须：先 `git commit + push dev`，再更新 PROGRESS.md（必要时刷一下本卡第5节快照），再开新任务。
