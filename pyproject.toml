@@ -9,7 +9,9 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
+    "openai>=3.66.0",
     "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
 ]
 
 [build-system]

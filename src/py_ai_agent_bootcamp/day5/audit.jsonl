@@ -1,0 +1,50 @@
+{"ts": "2026-12-19T23:53:22.398", "level": "INFO", "step": 1, "latency_ms": 1265, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:22.399", "level": "INFO", "step": 1, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:22.400", "level": "INFO", "step": 1, "call_id": "call_fc2", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:32.402", "level": "WARNING", "step": 1, "call_id": "call_fc2", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000, "failure_count": 1, "dead_tools": [], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "event": "tool_timeout", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:33.812", "level": "INFO", "step": 2, "latency_ms": 1406, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:33.813", "level": "INFO", "step": 2, "msg": "模型顺带说明: 第一次调用超时了，我重试一次：", "event": "assistant_side_text", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:33.813", "level": "INFO", "step": 2, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:33.813", "level": "INFO", "step": 2, "call_id": "call_d46", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:43.816", "level": "WARNING", "step": 2, "call_id": "call_d46", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000, "failure_count": 2, "dead_tools": [], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "event": "tool_timeout", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:45.856", "level": "INFO", "step": 3, "latency_ms": 2047, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:45.856", "level": "INFO", "step": 3, "msg": "模型顺带说明: add 工具连续两次执行超时，我再尝试最后一次：", "event": "assistant_side_text", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:45.857", "level": "INFO", "step": 3, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:45.857", "level": "INFO", "step": 3, "call_id": "call_388", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:55.858", "level": "WARNING", "step": 3, "call_id": "call_388", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000, "failure_count": 3, "dead_tools": ["add"], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "event": "tool_timeout", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:53:55.858", "level": "ERROR", "step": 3, "tool": "add", "dead_tools": ["add"], "msg": "add 连续失败达阈值，已熔断拉黑", "event": "tool_circuit_break", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:54:00.543", "level": "INFO", "step": 4, "latency_ms": 4688, "n_tool_calls": 0, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:54:00.543", "level": "INFO", "step": 4, "status": "final", "msg": "add 工具已被熔断、禁止调用，因此无法按原要求通过 add 完成计算。按照当前指示改用直接作答：\n\n**100 + 200 = 300**\n\n（说明：此结果为直接作答，非工具返回；如需工具校验，请在 add 工具恢复后重试。）", "event": "assistant_final", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-19T23:54:00.543", "level": "INFO", "step": "-", "health_frames": 1, "total_messages": 10, "msg": "工具健康声明帧数=1（D-③ 目标<=1）; messages总长=10", "event": "run_diag", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:44.959", "level": "INFO", "step": 1, "latency_ms": 1203, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:44.960", "level": "INFO", "step": 1, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:44.960", "level": "INFO", "step": 1, "call_id": "call_a8d", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:44.961", "level": "INFO", "step": 1, "call_id": "call_a8d", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "success", "latency_ms": 0, "msg": "Observation: 300", "event": "tool_result", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:45.631", "level": "INFO", "step": 2, "latency_ms": 672, "n_tool_calls": 0, "msg": "模型响应耗时", "event": "model_call", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:45.631", "level": "INFO", "step": 2, "status": "final", "msg": "100 + 200 = **300**", "event": "assistant_final", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T00:09:45.632", "level": "INFO", "step": "-", "health_frames": 0, "total_messages": 5, "msg": "工具健康声明帧数=0（D-③ 目标<=1）; messages总长=5", "event": "run_diag", "run": "D-④-结构化可观测性"}
+{"ts": "2026-12-20T21:14:24.510", "level": "INFO", "step": 1, "latency_ms": 1312.0, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:24.511", "level": "INFO", "step": 1, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:24.511", "level": "INFO", "step": 1, "call_id": "call_488", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:24.512", "level": "INFO", "step": 1, "call_id": "call_488", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "success", "latency_ms": 0.0, "msg": "Observation: 300", "event": "tool_result", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:25.103", "level": "INFO", "step": 2, "latency_ms": 594.0, "n_tool_calls": 0, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:25.103", "level": "INFO", "step": 2, "status": "final", "msg": "100 + 200 = **300**", "event": "assistant_final", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:14:25.103", "level": "INFO", "step": "-", "health_frames": 0, "total_messages": 5, "msg": "工具健康声明帧数=0（D-③ 目标<=1）; messages总长=5", "event": "run_diag", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:04.542", "level": "INFO", "step": 1, "latency_ms": 1407.0, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:04.543", "level": "INFO", "step": 1, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:04.543", "level": "INFO", "step": 1, "call_id": "call_8f5", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:14.545", "level": "WARNING", "step": 1, "call_id": "call_8f5", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000.0, "failure_count": 1, "dead_tools": [], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "wait_ms": 3000.0, "pool_drain_ms": 7000.0, "event": "tool_timeout", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:15.880", "level": "INFO", "step": 2, "latency_ms": 1328.0, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:15.880", "level": "INFO", "step": 2, "msg": "模型顺带说明: 第一次调用超时，我重新尝试一下：", "event": "assistant_side_text", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:15.881", "level": "INFO", "step": 2, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:15.881", "level": "INFO", "step": 2, "call_id": "call_6ba", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:25.883", "level": "WARNING", "step": 2, "call_id": "call_6ba", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000.0, "failure_count": 2, "dead_tools": [], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "wait_ms": 3000.0, "pool_drain_ms": 7000.0, "event": "tool_timeout", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:26.906", "level": "INFO", "step": 3, "latency_ms": 1031.0, "n_tool_calls": 1, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:26.906", "level": "INFO", "step": 3, "msg": "模型顺带说明: 工具连续两次超时，我再试一次：", "event": "assistant_side_text", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:26.906", "level": "INFO", "step": 3, "n_tool_calls": 1, "msg": "收到 1 个并行 tool_calls", "event": "frame_dispatch", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:26.906", "level": "INFO", "step": 3, "call_id": "call_777", "tool": "add", "tool_args": {"a": 100, "b": 200}, "event": "tool_call_decision", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:36.909", "level": "WARNING", "step": 3, "call_id": "call_777", "tool": "add", "tool_args": {"a": 100, "b": 200}, "status": "timeout", "latency_ms": 10000.0, "failure_count": 3, "dead_tools": ["add"], "msg": "工具 add 执行超时（>3s），强制中断。args={'a': 100, 'b': 200}", "wait_ms": 3000.0, "pool_drain_ms": 7000.0, "event": "tool_timeout", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:36.909", "level": "ERROR", "step": 3, "tool": "add", "dead_tools": ["add"], "msg": "add 连续失败达阈值，已熔断拉黑", "event": "tool_circuit_break", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:39.229", "level": "INFO", "step": 4, "latency_ms": 2328.0, "n_tool_calls": 0, "msg": "模型响应耗时", "event": "model_call", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:39.229", "level": "INFO", "step": 4, "status": "final", "msg": "由于 `add` 工具已熔断、当前不可用，我直接作答：\n\n**100 + 200 = 300**", "event": "assistant_final", "run": "D-⑤-参数类型二次校验"}
+{"ts": "2026-12-20T21:15:39.229", "level": "INFO", "step": "-", "health_frames": 1, "total_messages": 10, "msg": "工具健康声明帧数=1（D-③ 目标<=1）; messages总长=10", "event": "run_diag", "run": "D-⑤-参数类型二次校验"}

@@ -44,7 +44,8 @@
 > 每次开场请以**随附的 PROGRESS.md** 为唯一进度真相源，从那里读「下一个未完成任务」。
 > 本节只写一句话快照，方便你不打开 PROGRESS 也能一眼知道停在哪。
 
-- **一句话快照**：第 1 周地基（Day1 环境 / Day2 语法 / Day3 异步+httpx重试 / Day4 Pydantic 结构化输出全链路）已全部闭环；**下一步 = Day5 第一步：裸 ReAct 循环**（用 mock_llm 搭「想->做->看->再想」脊椎，暂不调真 LLM、暂不加任何防御）。
+- **一句话快照**：第 1 周地基（Day1 环境 / Day2 语法 / Day3 异步+httpx重试 / Day4 Pydantic 结构化输出全链路）已闭环；**Day5 已收口**——裸 ReAct 内核 A/B（4 攻击全通 + 超时/熔断/去重/纠偏闭环）→ C Function Calling 替换正则 → D①~⑤ 五道防线（并行 tool_calls / 混合帧 / 熔断膨胀治理 / 结构化 audit 日志 / 参数类型二次校验）；**下一步 = Day6-7 内核收口（<=200 行、5 个防御机制齐备）+ 第1周验收**。
+
 - **工作分支**：dev（main/dev 均与 origin 同步）。
 - 完整台账、每日流水、教训栏、验收明细，一律见 `PROGRESS.md`。
 
@@ -57,10 +58,10 @@
 ## 7. 文件索引（本地参考）
 
 - D:\www\memory\MENTOR_BOOT.md：本启动卡（导师模式入口，长期契约，很少改）
-- D:\www\memory\PROGRESS.md：逐日进度台账（**每次开场必附**，含 Day1–Day4 验收明细、教训栏、Day5+ 衔接点）
+- D:\www\memory\PROGRESS.md：逐日进度台账（**每次开场必附**，含 Day1–Day5 验收明细、教训栏、Day6+ 衔接点）
 - D:\www\memory\第1周导师手册_徒手造Agent内核.md：第 1 周详细任务与练习
 - D:\www\memory\整合版路线.md：一个月完整路线
-- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx 重试，已闭环）、src/py_ai_agent_bootcamp/day4/（Pydantic 结构化输出，已闭环）、src/py_ai_agent_bootcamp/day5/（手写 ReAct 内核，进行中）
+- 代码目录：src/py_ai_agent_bootcamp/day2/（装饰器主作业）、src/py_ai_agent_bootcamp/day2_supplement/（Day2 补充练习）、src/py_ai_agent_bootcamp/day3/（异步与 httpx 重试，已闭环）、src/py_ai_agent_bootcamp/day4/（Pydantic 结构化输出，已闭环）、src/py_ai_agent_bootcamp/day5/（手写 ReAct 内核，已闭环：react.py 防御内核 / react_fc.py FC 版 / react_fc_d5.py 最终版）
 
 ---
 
